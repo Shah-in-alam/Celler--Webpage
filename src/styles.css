@@ -202,10 +202,22 @@ h4 {
   width: min(var(--maxw), 100% - 2.5rem);
 }
 .nav--scrolled {
-  background: rgba(247, 241, 231, 0.92);
-  backdrop-filter: blur(10px);
   color: var(--ink);
   box-shadow: 0 1px 0 rgba(43, 38, 34, 0.12);
+}
+/* The frosted background lives on a pseudo-element: backdrop-filter on the
+   header itself would make it the containing block for the fixed mobile menu,
+   which then leaks out of the header instead of hiding off-screen. */
+.nav--scrolled::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(247, 241, 231, 0.92);
+  backdrop-filter: blur(10px);
+}
+.nav--open::before {
+  display: none;
 }
 .nav--open {
   background: var(--wine);
@@ -346,7 +358,8 @@ h4 {
     font-family: var(--display);
     font-size: 2rem;
   }
-  .nav__lang span.on {
+  .nav__lang span.on,
+  .nav--open .nav__lang span.on {
     color: var(--amber);
   }
 }
