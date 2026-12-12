@@ -144,7 +144,7 @@ export const translations = {
     reviews: {
       tag: 'Kind words',
       title: 'What people say',
-      lead: 'A few words from regulars and first-timers. (Swap these for your real Google reviews later.)',
+      lead: 'A few words from regulars and first-timers.',
       items: [
         {
           name: 'Lotte D.',
@@ -353,7 +353,7 @@ export const translations = {
     reviews: {
       tag: 'Mooie woorden',
       title: 'Wat mensen zeggen',
-      lead: 'Een paar woorden van vaste klanten en nieuwkomers. (Vervang deze later door je echte Google-reviews.)',
+      lead: 'Een paar woorden van vaste klanten en nieuwkomers.',
       items: [
         {
           name: 'Lotte D.',
